@@ -4,7 +4,7 @@ class_name N
 ## (model/config/config_full_audited.yaml, via tools/derive_numbers.py).
 ## GAME = a game rule, not from the model. DESIGN.md lists each one with its source.
 
-const GAME_VERSION := "0.2.0"
+const GAME_VERSION := "0.3.0"
 
 # --- time (MODEL)
 const HOURS_PER_DAY := 8.0          # hours_per_day

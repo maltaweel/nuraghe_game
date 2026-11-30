@@ -1,0 +1,682 @@
+[
+ {
+  "name": "tower_l1_0000",
+  "file": "tower_l1_0000.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment S)",
+  "film_frame": 0,
+  "film_t": 0.0,
+  "level": 1,
+  "p": 0.0,
+  "camera": {
+   "target": [
+    5.0,
+    -3.0,
+    5.0
+   ],
+   "eye": [
+    31.000000000000007,
+    -48.033320996790806,
+    24.0
+   ],
+   "fov_v": 40.0
+  },
+  "w": 960,
+  "h": 1080,
+  "samples": 64,
+  "device": "CPU",
+  "threads": 6,
+  "render_s": 59.6,
+  "setup_s": 0.3,
+  "webp": "art/tower_l1_0000.webp",
+  "webp_bytes": 120222,
+  "webp_quality": 86
+ },
+ {
+  "name": "tower_l1_0125",
+  "file": "tower_l1_0125.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment S)",
+  "film_frame": 106,
+  "film_t": 374.1,
+  "level": 1,
+  "p": 0.125,
+  "camera": {
+   "target": [
+    5.0,
+    -3.0,
+    5.0
+   ],
+   "eye": [
+    31.000000000000007,
+    -48.033320996790806,
+    24.0
+   ],
+   "fov_v": 40.0
+  },
+  "w": 960,
+  "h": 1080,
+  "samples": 64,
+  "device": "CPU",
+  "threads": 6,
+  "render_s": 60.9,
+  "setup_s": 0.7,
+  "webp": "art/tower_l1_0125.webp",
+  "webp_bytes": 130484,
+  "webp_quality": 86
+ },
+ {
+  "name": "tower_l1_0250",
+  "file": "tower_l1_0250.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment S)",
+  "film_frame": 168,
+  "film_t": 590.1,
+  "level": 1,
+  "p": 0.25,
+  "camera": {
+   "target": [
+    5.0,
+    -3.0,
+    5.0
+   ],
+   "eye": [
+    31.000000000000007,
+    -48.033320996790806,
+    24.0
+   ],
+   "fov_v": 40.0
+  },
+  "w": 960,
+  "h": 1080,
+  "samples": 64,
+  "device": "CPU",
+  "threads": 6,
+  "render_s": 62.2,
+  "setup_s": 0.5,
+  "webp": "art/tower_l1_0250.webp",
+  "webp_bytes": 136440,
+  "webp_quality": 86
+ },
+ {
+  "name": "tower_l1_0375",
+  "file": "tower_l1_0375.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment S)",
+  "film_frame": 218,
+  "film_t": 764.4,
+  "level": 1,
+  "p": 0.375,
+  "camera": {
+   "target": [
+    5.0,
+    -3.0,
+    5.0
+   ],
+   "eye": [
+    31.000000000000007,
+    -48.033320996790806,
+    24.0
+   ],
+   "fov_v": 40.0
+  },
+  "w": 960,
+  "h": 1080,
+  "samples": 64,
+  "device": "CPU",
+  "threads": 6,
+  "render_s": 61.8,
+  "setup_s": 0.4,
+  "webp": "art/tower_l1_0375.webp",
+  "webp_bytes": 134192,
+  "webp_quality": 86
+ },
+ {
+  "name": "tower_l1_0500",
+  "file": "tower_l1_0500.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment S)",
+  "film_frame": 258,
+  "film_t": 906.3,
+  "level": 1,
+  "p": 0.5,
+  "camera": {
+   "target": [
+    5.0,
+    -3.0,
+    5.0
+   ],
+   "eye": [
+    31.000000000000007,
+    -48.033320996790806,
+    24.0
+   ],
+   "fov_v": 40.0
+  },
+  "w": 960,
+  "h": 1080,
+  "samples": 64,
+  "device": "CPU",
+  "threads": 6,
+  "render_s": 62.4,
+  "setup_s": 0.5,
+  "webp": "art/tower_l1_0500.webp",
+  "webp_bytes": 140604,
+  "webp_quality": 86
+ },
+ {
+  "name": "tower_l1_0625",
+  "file": "tower_l1_0625.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment S)",
+  "film_frame": 291,
+  "film_t": 1024.1,
+  "level": 1,
+  "p": 0.625,
+  "camera": {
+   "target": [
+    5.0,
+    -3.0,
+    5.0
+   ],
+   "eye": [
+    31.000000000000007,
+    -48.033320996790806,
+    24.0
+   ],
+   "fov_v": 40.0
+  },
+  "w": 960,
+  "h": 1080,
+  "samples": 64,
+  "device": "CPU",
+  "threads": 6,
+  "render_s": 62.6,
+  "setup_s": 0.5,
+  "webp": "art/tower_l1_0625.webp",
+  "webp_bytes": 142868,
+  "webp_quality": 86
+ },
+ {
+  "name": "tower_l1_0750",
+  "file": "tower_l1_0750.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment S)",
+  "film_frame": 511,
+  "film_t": 1124.2,
+  "level": 1,
+  "p": 0.75,
+  "camera": {
+   "target": [
+    5.0,
+    -3.0,
+    5.0
+   ],
+   "eye": [
+    31.000000000000007,
+    -48.033320996790806,
+    24.0
+   ],
+   "fov_v": 40.0
+  },
+  "w": 960,
+  "h": 1080,
+  "samples": 64,
+  "device": "CPU",
+  "threads": 6,
+  "render_s": 62.9,
+  "setup_s": 0.5,
+  "webp": "art/tower_l1_0750.webp",
+  "webp_bytes": 143592,
+  "webp_quality": 86
+ },
+ {
+  "name": "tower_l1_0875",
+  "file": "tower_l1_0875.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment S)",
+  "film_frame": 534,
+  "film_t": 1202.4,
+  "level": 1,
+  "p": 0.875,
+  "camera": {
+   "target": [
+    5.0,
+    -3.0,
+    5.0
+   ],
+   "eye": [
+    31.000000000000007,
+    -48.033320996790806,
+    24.0
+   ],
+   "fov_v": 40.0
+  },
+  "w": 960,
+  "h": 1080,
+  "samples": 64,
+  "device": "CPU",
+  "threads": 6,
+  "render_s": 64.0,
+  "setup_s": 0.5,
+  "webp": "art/tower_l1_0875.webp",
+  "webp_bytes": 147144,
+  "webp_quality": 86
+ },
+ {
+  "name": "tower_l1_1000",
+  "file": "tower_l1_1000.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment S)",
+  "film_frame": 549,
+  "film_t": 1255.2,
+  "level": 1,
+  "p": 1.0,
+  "camera": {
+   "target": [
+    5.0,
+    -3.0,
+    5.0
+   ],
+   "eye": [
+    31.000000000000007,
+    -48.033320996790806,
+    24.0
+   ],
+   "fov_v": 40.0
+  },
+  "w": 960,
+  "h": 1080,
+  "samples": 64,
+  "device": "CPU",
+  "threads": 6,
+  "render_s": 62.1,
+  "setup_s": 0.4,
+  "webp": "art/tower_l1_1000.webp",
+  "webp_bytes": 140314,
+  "webp_quality": 86
+ },
+ {
+  "name": "tower_l2_lat020",
+  "file": "tower_l2_lat020.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment S)",
+  "film_frame": 1059,
+  "film_t": 1617.8,
+  "level": 2,
+  "p": 0.4666666666666667,
+  "camera": {
+   "target": [
+    5.0,
+    -3.0,
+    5.0
+   ],
+   "eye": [
+    31.000000000000007,
+    -48.033320996790806,
+    24.0
+   ],
+   "fov_v": 40.0
+  },
+  "w": 960,
+  "h": 1080,
+  "samples": 64,
+  "device": "CPU",
+  "threads": 6,
+  "render_s": 65.6,
+  "setup_s": 0.7,
+  "webp": "art/tower_l2_lat020.webp",
+  "webp_bytes": 156018,
+  "webp_quality": 86
+ },
+ {
+  "name": "tower_l2_lat040",
+  "file": "tower_l2_lat040.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment S)",
+  "film_frame": 1109,
+  "film_t": 1791.4,
+  "level": 2,
+  "p": 0.6,
+  "camera": {
+   "target": [
+    5.0,
+    -3.0,
+    5.0
+   ],
+   "eye": [
+    31.000000000000007,
+    -48.033320996790806,
+    24.0
+   ],
+   "fov_v": 40.0
+  },
+  "w": 960,
+  "h": 1080,
+  "samples": 64,
+  "device": "CPU",
+  "threads": 6,
+  "render_s": 67.3,
+  "setup_s": 0.4,
+  "webp": "art/tower_l2_lat040.webp",
+  "webp_bytes": 156646,
+  "webp_quality": 86
+ },
+ {
+  "name": "tower_l2_lat060",
+  "file": "tower_l2_lat060.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment S)",
+  "film_frame": 1151,
+  "film_t": 1936.3,
+  "level": 2,
+  "p": 0.7333333333333333,
+  "camera": {
+   "target": [
+    5.0,
+    -3.0,
+    5.0
+   ],
+   "eye": [
+    31.000000000000007,
+    -48.033320996790806,
+    24.0
+   ],
+   "fov_v": 40.0
+  },
+  "w": 960,
+  "h": 1080,
+  "samples": 64,
+  "device": "CPU",
+  "threads": 6,
+  "render_s": 66.6,
+  "setup_s": 0.5,
+  "webp": "art/tower_l2_lat060.webp",
+  "webp_bytes": 158410,
+  "webp_quality": 86
+ },
+ {
+  "name": "tower_l2_lat080",
+  "file": "tower_l2_lat080.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment S)",
+  "film_frame": 1181,
+  "film_t": 2040.5,
+  "level": 2,
+  "p": 0.8666666666666667,
+  "camera": {
+   "target": [
+    5.0,
+    -3.0,
+    5.0
+   ],
+   "eye": [
+    31.000000000000007,
+    -48.033320996790806,
+    24.0
+   ],
+   "fov_v": 40.0
+  },
+  "w": 960,
+  "h": 1080,
+  "samples": 64,
+  "device": "CPU",
+  "threads": 6,
+  "render_s": 67.6,
+  "setup_s": 0.5,
+  "webp": "art/tower_l2_lat080.webp",
+  "webp_bytes": 159344,
+  "webp_quality": 86
+ },
+ {
+  "name": "tower_l2_lat100",
+  "file": "tower_l2_lat100.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment S)",
+  "film_frame": 1200,
+  "film_t": 2108.0,
+  "level": 2,
+  "p": 1.0,
+  "camera": {
+   "target": [
+    5.0,
+    -3.0,
+    5.0
+   ],
+   "eye": [
+    31.000000000000007,
+    -48.033320996790806,
+    24.0
+   ],
+   "fov_v": 40.0
+  },
+  "w": 960,
+  "h": 1080,
+  "samples": 64,
+  "device": "CPU",
+  "threads": 6,
+  "render_s": 66.6,
+  "setup_s": 0.3,
+  "webp": "art/tower_l2_lat100.webp",
+  "webp_bytes": 161466,
+  "webp_quality": 86
+ },
+ {
+  "name": "quarry_near",
+  "file": "quarry_near.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment S)",
+  "film_frame": 470,
+  "film_t": 1098.0,
+  "level": null,
+  "p": null,
+  "camera": {
+   "target": [
+    312.6841773274294,
+    -60.491338105555094,
+    15.659958636801077
+   ],
+   "eye": [
+    292.5747801786745,
+    -74.9347499709576,
+    23.65995863680108
+   ],
+   "fov_v": 40.0
+  },
+  "w": 1080,
+  "h": 608,
+  "samples": 64,
+  "device": "CPU",
+  "threads": 6,
+  "render_s": 44.6,
+  "setup_s": 0.4,
+  "webp": "art/vig_q_near.webp",
+  "webp_bytes": 119470,
+  "webp_quality": 86
+ },
+ {
+  "name": "quarry_far",
+  "file": "quarry_far.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment S)",
+  "film_frame": 470,
+  "film_t": 1098.0,
+  "level": null,
+  "p": null,
+  "camera": {
+   "target": [
+    369.05462116212857,
+    25.751660666622435,
+    15.521309939088532
+   ],
+   "eye": [
+    349.3949720991928,
+    11.985826194197326,
+    19.467374260841716
+   ],
+   "fov_v": 42.0
+  },
+  "w": 1080,
+  "h": 608,
+  "samples": 64,
+  "device": "CPU",
+  "threads": 6,
+  "render_s": 48.1,
+  "setup_s": 0.4,
+  "webp": "art/vig_q_far.webp",
+  "webp_bytes": 100872,
+  "webp_quality": 86
+ },
+ {
+  "name": "title",
+  "file": "title.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment S)",
+  "film_frame": 1260,
+  "film_t": 2108.0,
+  "level": null,
+  "p": null,
+  "camera": {
+   "target": [
+    2.0,
+    -2.0,
+    9.0
+   ],
+   "eye": [
+    23.205248886191477,
+    -60.260942488726315,
+    5.0
+   ],
+   "fov_v": 46.0
+  },
+  "w": 608,
+  "h": 1080,
+  "samples": 96,
+  "device": "CPU",
+  "threads": 6,
+  "render_s": 37.2,
+  "setup_s": 0.3,
+  "webp": "art/title.webp",
+  "webp_bytes": 83744,
+  "webp_quality": 86
+ },
+ {
+  "name": "vig_h_sledge",
+  "file": "render_v03/relay_M/M/f0070.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py via render_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment M, the film's methods vignettes)",
+  "film_frame": 70,
+  "phase": "haul_sledge",
+  "camera": "the film's own camera for that frame",
+  "w": 1080,
+  "h": 608,
+  "samples": 128,
+  "device": "GPU render relay (RTX 3080 Ti, Cycles OptiX, OIDN accurate)",
+  "render_s": 5.0,
+  "webp": "art/vig_h_sledge.webp",
+  "webp_bytes": 85110,
+  "webp_quality": 86
+ },
+ {
+  "name": "vig_h_rollers",
+  "file": "render_v03/relay_M/M/f0220.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py via render_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment M, the film's methods vignettes)",
+  "film_frame": 220,
+  "phase": "haul_rollers",
+  "camera": "the film's own camera for that frame",
+  "w": 1080,
+  "h": 608,
+  "samples": 128,
+  "device": "GPU render relay (RTX 3080 Ti, Cycles OptiX, OIDN accurate)",
+  "render_s": 3.2,
+  "webp": "art/vig_h_rollers.webp",
+  "webp_bytes": 90602,
+  "webp_quality": 86
+ },
+ {
+  "name": "vig_h_oxen",
+  "file": "render_v03/relay_M/M/f0360.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py via render_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment M, the film's methods vignettes)",
+  "film_frame": 360,
+  "phase": "haul_oxen",
+  "camera": "the film's own camera for that frame",
+  "w": 1080,
+  "h": 608,
+  "samples": 128,
+  "device": "GPU render relay (RTX 3080 Ti, Cycles OptiX, OIDN accurate)",
+  "render_s": 3.0,
+  "webp": "art/vig_h_oxen.webp",
+  "webp_bytes": 74160,
+  "webp_quality": 86
+ },
+ {
+  "name": "vig_l_lever",
+  "file": "render_v03/relay_M/M/f0500.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py via render_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment M, the film's methods vignettes)",
+  "film_frame": 500,
+  "phase": "lift_lever",
+  "camera": "the film's own camera for that frame",
+  "w": 1080,
+  "h": 608,
+  "samples": 128,
+  "device": "GPU render relay (RTX 3080 Ti, Cycles OptiX, OIDN accurate)",
+  "render_s": 3.0,
+  "webp": "art/vig_l_lever.webp",
+  "webp_bytes": 72548,
+  "webp_quality": 86
+ },
+ {
+  "name": "vig_l_stair",
+  "file": "render_v03/relay_M/M/f0650.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py via render_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment M, the film's methods vignettes)",
+  "film_frame": 650,
+  "phase": "lift_stair",
+  "camera": "the film's own camera for that frame",
+  "w": 1080,
+  "h": 608,
+  "samples": 128,
+  "device": "GPU render relay (RTX 3080 Ti, Cycles OptiX, OIDN accurate)",
+  "render_s": 3.2,
+  "webp": "art/vig_l_stair.webp",
+  "webp_bytes": 88472,
+  "webp_quality": 86
+ },
+ {
+  "name": "vig_l_ramp",
+  "file": "render_v03/relay_M/M/f0790.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py via render_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment M, the film's methods vignettes)",
+  "film_frame": 790,
+  "phase": "lift_ramp",
+  "camera": "the film's own camera for that frame",
+  "w": 1080,
+  "h": 608,
+  "samples": 128,
+  "device": "GPU render relay (RTX 3080 Ti, Cycles OptiX, OIDN accurate)",
+  "render_s": 3.3,
+  "webp": "art/vig_l_ramp.webp",
+  "webp_bytes": 111510,
+  "webp_quality": 86
+ },
+ {
+  "name": "vig_l_pulley",
+  "file": "render_v03/relay_M/M/f0930.png",
+  "scene": "viz3d_prototype/blender/anim_v3.py via render_v3.py",
+  "data": "viz3d_prototype/blender/data/v3 (segment M, the film's methods vignettes)",
+  "film_frame": 930,
+  "phase": "lift_frame",
+  "camera": "the film's own camera for that frame",
+  "w": 1080,
+  "h": 608,
+  "samples": 128,
+  "device": "GPU render relay (RTX 3080 Ti, Cycles OptiX, OIDN accurate)",
+  "render_s": 3.1,
+  "webp": "art/vig_l_pulley.webp",
+  "webp_bytes": 83104,
+  "webp_quality": 86
+ }
+]

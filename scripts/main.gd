@@ -207,16 +207,33 @@ func close_modal() -> void:
 # ------------------------------------------------------------------ menu
 func show_menu() -> void:
 	var box := _page()
-	box.add_child(_spacer(30))
-	var icon := TextureRect.new()
-	icon.texture = load("res://icons/icon_512.png")
-	icon.custom_minimum_size = Vector2(220, 220)
-	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	box.add_child(icon)
+	# v0.3: the finished nuraghe (Blender render) behind the title, fading into the page colour under the towers
+	var hero := TextureRect.new()
+	hero.texture = load("res://art/title.webp")
+	hero.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	hero.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	hero.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	hero.offset_bottom = 860
+	hero.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen.add_child(hero)
+	screen.move_child(hero, 0)
+	var fade := TextureRect.new()
+	var g := Gradient.new()
+	g.set_color(0, Color(BG, 0.0)); g.set_color(1, BG)
+	var gt := GradientTexture2D.new()
+	gt.gradient = g; gt.fill_from = Vector2(0, 0); gt.fill_to = Vector2(0, 1); gt.width = 4; gt.height = 64
+	fade.texture = gt
+	fade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	fade.stretch_mode = TextureRect.STRETCH_SCALE
+	fade.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	fade.offset_top = 640; fade.offset_bottom = 861
+	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen.add_child(fade)
+	screen.move_child(fade, 1)
+	box.add_child(_spacer(20))
 	box.add_child(_label(tr("TITLE"), 56, ACCENT, true))
 	box.add_child(_label(tr("SUBTITLE"), 28, INK, true))
-	box.add_child(_spacer(10))
+	box.add_child(_spacer(400))
 	box.add_child(_button(tr("PLAY_L1"), func(): start_choices(0), 110))
 	box.add_child(_button(tr("PLAY_L2"), func(): start_choices(1), 110))
 	box.add_child(_button(tr("HOW_TO"), show_howto, 90, Color(0.35, 0.42, 0.30)))
@@ -284,6 +301,7 @@ func show_choice(kind: String) -> void:
 		var v := VBoxContainer.new()
 		v.add_theme_constant_override("separation", 10)
 		card.add_child(v)
+		v.add_child(_vignette(key))
 		v.add_child(_label(tr("OPT_" + key), 32, INK))
 		v.add_child(_tag_row(key))
 		v.add_child(_label(tr("EFF_" + key), 25))
@@ -294,6 +312,18 @@ func show_choice(kind: String) -> void:
 		v.add_child(row)
 		box.add_child(card)
 	box.add_child(_button(tr("BACK"), _choice_back.bind(kind), 80, Color(0.4, 0.4, 0.45)))
+
+
+func _vignette(key: String) -> TextureRect:
+	# v0.3: the method's picture (the film's methods vignette, or the quarry render), 16:9, cropped to fit
+	var tr_ := TextureRect.new()
+	tr_.texture = load("res://art/vig_%s.webp" % key)
+	tr_.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr_.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	tr_.custom_minimum_size = Vector2(0, 250)
+	tr_.clip_contents = true
+	tr_.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return tr_
 
 
 func show_source_card(key: String) -> void:

@@ -1,6 +1,44 @@
 # Build a Nuraghe: design, rules and the source of every number
 
-Prototype v0.2.0, Godot 4.7.2.
+Prototype v0.3.0, Godot 4.7.2.
+
+## Changes in v0.3.0 (pictures only; shown as v0.3.0-demo, approved by the project lead as the default game)
+Every rule, number, source card, evidence tag and the strategy record are unchanged from v0.2.0 (`scripts/sim.gd`
+is byte-identical; `scripts/numbers.gd` changes only `GAME_VERSION`). What changed is how the site looks:
+1. **Pre-rendered pictures** from the project's 3D film scene (Blender, `viz3d_prototype/blender/anim_v3.py`, same
+   lighting, sky, materials and CC0 textures as the film), WebP in `art/` (24 images, 2.9 MB). Record of every image
+   (scene, camera, film frame / build stage, samples, device, render time): `render_v03/manifest.json`.
+2. **Site view** (`scripts/site_view.gd`): the drawn tower, quarry and sledges are replaced by
+   - the tower render for the share of blocks set: level 1 has 9 stages (0, 12.5, ..., 100%); level 2 uses the same
+     9 central-tower stages over its first third, then 5 stages of the two laterals rising together (the game's and
+     the film's keep-first order). The picture shown is the last stage the game has reached (never ahead of the
+     numbers) and crossfades over 1.2 s when a new stage is reached. The film time for each stage is the time at
+     which that share of the tower's blocks had been placed in the film's replay (MR_P10, seed 1);
+   - an inset of the chosen quarry (bottom left: the film's jointed-bedrock outcrop, or a boulder field) and of the
+     chosen haul method (top right: the film's methods vignette, slow pan while work goes on), each with the
+     option's name;
+   - the haul distance ("200 m" / "1 km") kept as v0.2's dimension line with a pale, outlined tag, drawn last,
+     between the quarry inset and the yard, over nothing that carries information.
+3. **Method cards** show their picture (quarry renders; the film's 7 methods vignettes: sledge, rollers, oxen,
+   lever, stair, earth ramp, timber frame with pulley).
+4. **Menu**: the finished complex nuraghe (render) behind the title. The game icon is no longer on the menu.
+5. **Text**: only the art line on the Sources page changed (EN and IT): it now credits the Blender renders, the CC0
+   textures and plants (Poly Haven) and the Copernicus DEM terrain, and says that people, villages and walls are for
+   show. All other strings are unchanged.
+6. Version 0.3.0 (menu, strategy record `game_version`, `project.godot`, presets, web page meta).
+
+How the pictures were made (`tools/render_v03/`):
+- `make_shots.py` writes `shots.json` (fixed game camera for all tower stages; quarries; title).
+- `game_render.py` runs inside Blender: it executes `anim_v3.py`'s own code (unmodified, without its final call),
+  builds the site scene once and renders each shot: tower at the shot's film time, people/sledges/levers from the
+  film frame nearest that time, FOR SHOW curtain/outer walls only on the menu picture. CPU, 6 threads, 64 samples
+  (title 96), adaptive sampling, OIDN accurate denoising; 960x1080 (towers), 1080x608 (quarries), 608x1080 (title).
+- The 7 methods vignettes are the film's methods-segment frames 70, 220, 360, 500, 650, 790, 930, rendered at
+  1080x608, 128 samples by the film's own `render_v3.py` on the GPU render relay (Cycles OptiX, OIDN).
+- `convert.py` writes `art/*.webp` (quality 86) and `render_v03/manifest.json`. Godot imports them as lossy
+  WebP (`compress/mode=1`, quality 0.86), so the .pck is 3.0 MB.
+- Render time: 17 CPU stills 1,021 s of rendering (about 18 min wall including scene setup), 7 GPU vignettes 24 s.
+
 
 ## Changes in v0.2.0 (decided by the project lead)
 1. **Haul speed kept** at the audited island-model value 0.27 m/s (`transport.drag_speed_ms`). The sledge card,
@@ -220,3 +258,24 @@ fodder store (160 kg) gave a similar result (12/30) but needs a new HUD line, so
 - Screenshots in `tests/out_v02/`: menu with v0.2.0, haul choice with the oxen GAME RULE chip, oxen source card,
   mid-game with the new "1 km" label, the request dialog, the ask list after a refusal (per-village trust), the
   end screens.
+
+### v0.3.0-demo (`tests/web_v03.js`, same setup, build `export/web_v03_demo/`; v0.3.0 re-test below)
+- First load (fresh browser profile, local static server): page `load` 0.3 s, game ready with the menu 1.2 s;
+  42.9 MB transferred uncompressed in 6 files (index.wasm 39.5 MB, unchanged; index.pck 3.0 MB, was 0.1 MB;
+  index.js 0.3 MB). With gzip -9: about 13.2 MB (wasm 10.1, pck 3.0, the WebP pictures do not compress further).
+  On a real phone network the time is set by those ~13 MB (e.g. ~5 s at 20 Mbit/s); later loads come from the PWA cache.
+- Full level-1 game, near / rollers / stair, 16 builders, asks daily, helps back: won on day 153 of 180.
+  The game was paused at 40.3% for the mid-game screenshot.
+- Level-2 smoke run (near / rollers / stair) to 63%: central tower complete, laterals rising (lateral stage 40%).
+- Network: only the game's own files; the one other request is a local in-memory `blob:` URL created by the page
+  itself (no network). No cookies, no localStorage; Cache Storage (PWA) only.
+- Screenshots in `tests/out_v03/`: `01_menu`, `02_choose_quarry_vignettes`, `03_choose_haul_vignettes`,
+  `04_choose_lift_vignettes`, `05_choose_lift_ramp_pulley`, `06_game_tower_13pct`, `07_midgame_tower_40pct`,
+  `08_end`, `09_end_strategy`, `20_level2_laterals_rising`.
+
+### v0.3.0 (same test, build `export/web_v030/`, the build published in the repository's `docs/`)
+- Only the version string changed from v0.3.0-demo (0.3.0 on the menu, in the strategy record and the page meta).
+- First load: page `load` 0.3 s, menu up 1.2 s, 42.9 MB uncompressed in 6 files (index.pck 3.0 MB).
+- Full level-1 game (near / rollers / stair): won on day 166, strategy record `game_version` 0.3.0.
+- Network: only the game's own files plus the page's local `blob:`; no cookies, no localStorage; Cache Storage only.
+- Screenshots and log in `tests/out_v030/`.
