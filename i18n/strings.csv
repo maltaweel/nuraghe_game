@@ -26,7 +26,7 @@ HOWTO_BODY,"[b]Goal:[/b] place every block of the nuraghe before the last season
 
 [b]3. Ask for help.[/b] Neighbouring villages say yes or no. They say yes more often if they trust you, are not busy with their own tower and live close. Their helpers bring their own food.
 
-[b]4. Help them back.[/b] Neighbours will ask you for builders too. Help them and they trust you more. Refuse a village that helped you and its trust in you drops.
+[b]4. Help them back.[/b] Neighbours will ask you for builders too. Help them and they trust you more. Refuse a village that helped you and its trust in you drops. Trust is kept village by village: a refusal costs you standing only with the village you refused, not with the others.
 
 At the end you get [b]your strategy[/b]: a record of your choices that could one day be run in the research simulation.","[b]Obiettivo:[/b] posa tutti i blocchi del nuraghe prima che finisca l'ultima stagione. Una stagione è di 90 giorni lavorativi (un anno).
 
@@ -36,12 +36,12 @@ At the end you get [b]your strategy[/b]: a record of your choices that could one
 
 [b]3. Chiedi aiuto.[/b] I villaggi vicini dicono sì o no. Dicono sì più spesso se si fidano di te, se non sono occupati con la loro torre e se abitano vicino. I loro aiutanti portano il proprio cibo.
 
-[b]4. Ricambia.[/b] Anche i vicini ti chiederanno costruttori. Se li aiuti si fidano di più. Se rifiuti un villaggio che ti ha aiutato, la sua fiducia cala.
+[b]4. Ricambia.[/b] Anche i vicini ti chiederanno costruttori. Se li aiuti si fidano di più. Se rifiuti un villaggio che ti ha aiutato, la sua fiducia cala. La fiducia vale villaggio per villaggio: un rifiuto ti costa solo con il villaggio che hai rifiutato, non con gli altri.
 
 Alla fine ricevi [b]la tua strategia[/b]: un resoconto delle tue scelte che un giorno potrebbe essere provato nella simulazione di ricerca."
-ABOUT_BODY,"This game is based on an agent-based simulation of nuraghe construction (Repast4Py). Its labour numbers come from that model: how many person-hours it takes to quarry, haul, dress and set the stone of one tower, and how villages decide whether to help each other.
+ABOUT_BODY,"This game is based on an agent-based simulation of nuraghe construction (Repast4Py). Its labour numbers come from that model: how many person-hours it takes to quarry, haul, dress and set the stone of one tower, and how villages decide whether to help each other. Hauling uses the audited island-model speed: a loaded sledge moves at 0.27 m/s.
 
-Every building method in the game carries a tag that says how strong the evidence is:","Questo gioco si basa su una simulazione ad agenti della costruzione dei nuraghi (Repast4Py). I numeri del lavoro vengono da quel modello: quante ore-persona servono per cavare, trasportare, sbozzare e posare la pietra di una torre, e come i villaggi decidono se aiutarsi.
+Every building method in the game carries a tag that says how strong the evidence is:","Questo gioco si basa su una simulazione ad agenti della costruzione dei nuraghi (Repast4Py). I numeri del lavoro vengono da quel modello: quante ore-persona servono per cavare, trasportare, sbozzare e posare la pietra di una torre, e come i villaggi decidono se aiutarsi. Il trasporto usa la velocità verificata del modello dell'isola: una slitta carica si muove a 0,27 m/s.
 
 Ogni metodo di costruzione nel gioco ha un'etichetta che dice quanto è solida la prova:"
 ABOUT_BODY2,"[b]What is guesswork in the game:[/b] the food stores, the harvest, the fodder for oxen, the cost of recruiting, the size of the neighbouring villages, how often they ask you for help and how long helpers stay. These are game rules, chosen to make a playable game. They are marked ""game rule"" in Sources and numbers.
@@ -61,6 +61,7 @@ TAG_MODEL,MODEL,MODELLO
 TAG_DEMONSTRATED,DEMONSTRATED,DIMOSTRATO
 TAG_HYPOTHESIS,HYPOTHESIS,IPOTESI
 TAG_WHATIF,WHAT-IF,E SE
+TAG_GAMERULE,GAME RULE,REGOLA DI GIOCO
 TAG_MODEL_DEMONSTRATED,MODEL + DEMONSTRATED,MODELLO + DIMOSTRATO
 TAGDESC_MODEL,in our simulation,nella nostra simulazione
 TAGDESC_DEMONSTRATED,"experimental archaeology shown, no measurements","mostrato dall'archeologia sperimentale, senza misure"
@@ -86,9 +87,9 @@ OPT_l_ramp,Earth ramp,Rampa di terra
 OPT_l_pulley,Timber frame with a pulley,Telaio di legno con carrucola
 EFF_q_near,"200 m to haul. Splitting bedrock along its joints is slow: 6,280 person-hours of quarrying per tower.",200 m di trasporto. Spaccare la roccia lungo le fratture è lento: 6.280 ore-persona di cava per torre.
 EFF_q_far,"1 km to haul, 5 times farther. Loose boulders are quick to collect: 1,132 person-hours per tower.","1 km di trasporto, 5 volte più lontano. I massi sciolti si raccolgono in fretta: 1.132 ore-persona per torre."
-EFF_h_sledge,6 people drag each 450 kg block at 0.27 m/s and walk back.,"6 persone trascinano ogni blocco di 450 kg a 0,27 m/s e tornano a piedi."
+EFF_h_sledge,6 people drag each 450 kg block at 0.27 m/s (the audited island-model value) and walk back.,"6 persone trascinano ogni blocco di 450 kg a 0,27 m/s (il valore verificato del modello dell'isola) e tornano a piedi."
 EFF_h_rollers,Game guess: 4 people per block. Nobody has measured it.,Stima di gioco: 4 persone per blocco. Nessuno l'ha misurato.
-EFF_h_oxen,"2 ox teams and 4 drovers per block, at 0.75 m/s. Each team eats 2 kg of fodder a day (game rule), and you need enough teams.","2 coppie di buoi e 4 conducenti per blocco, a 0,75 m/s. Ogni coppia mangia 2 kg di foraggio al giorno (regola di gioco), e ne servono abbastanza."
+EFF_h_oxen,"2 ox teams and 4 drovers per block, at 0.75 m/s (model). Each team eats 1.6 kg of fodder a day: a game rule, lowered from 2 kg in version 0.2. You need enough teams.","2 coppie di buoi e 4 conducenti per blocco, a 0,75 m/s (modello). Ogni coppia mangia 1,6 kg di foraggio al giorno: una regola di gioco, ridotta da 2 kg nella versione 0.2. Ne servono abbastanza."
 EFF_l_lever,"6,537 person-hours per tower: every block is levered up the face, course by course.","6.537 ore-persona per torre: ogni blocco sale lungo la parete con le leve, filare per filare."
 EFF_l_stair,"1,111 person-hours per tower: blocks go up a stair inside the wall; only the last metre is levered.",1.111 ore-persona per torre: i blocchi salgono da una scala nel muro; solo l'ultimo metro con le leve.
 EFF_l_ramp,"19,141 person-hours per tower: build an earth ramp as tall as the tower, then take it away.",19.141 ore-persona per torre: costruire una rampa di terra alta come la torre e poi toglierla.
@@ -98,11 +99,15 @@ SRC_q_near,"Spec A6.3; Boswinkel 2021, Table 7.2. Haul 200 m (Borore, Webster)."
 SRCLINE_q_far,"Collected boulders (scree), 2.0 ph/m³.","Massi raccolti (detrito di versante), 2,0 ore-persona/m³."
 SRC_q_far,"Literature scenario S1a_scree (Boswinkel 2021, Table 7.2). The 1 km distance is the model's near-site quarry limit (1,000 m).","Scenario di letteratura S1a_scree (Boswinkel 2021, Table 7.2). La distanza di 1 km è il limite del modello per le cave vicine (1.000 m)."
 SRCLINE_h_sledge,Sledge dragged by a human crew on dry ground.,Slitta trascinata da una squadra di persone su terreno asciutto.
-SRC_h_sledge,SCOPE rule 5; spec A6.2 (Boswinkel 2021: 124).,SCOPE rule 5; spec A6.2 (Boswinkel 2021: 124).
+SRC_h_sledge,"Speeds are the audited island-model values (transport settings): drag 0.27 m/s loaded, walk back 1.39 m/s, 0.25 h to load and unload (an assumption of the model, after Harris 2016). Crew: friction 0.38 on dry ground and 30 kgf per person, so 6 people per 450 kg block (spec A6.2; Boswinkel 2021: 124). The faster 0.6 m/s of the block-level model (SCOPE rule 5) is not used.","Le velocità sono i valori verificati del modello dell'isola (impostazioni di trasporto): traino 0,27 m/s a carico, ritorno a piedi 1,39 m/s, 0,25 h per caricare e scaricare (un'ipotesi del modello, da Harris 2016). Squadra: attrito 0,38 su terreno asciutto e 30 kgf a persona, quindi 6 persone per un blocco di 450 kg (spec A6.2; Boswinkel 2021: 124). I 0,6 m/s, più veloci, del modello a blocchi (SCOPE rule 5) non sono usati."
 SRCLINE_h_rollers,Ropes and wooden logs as rollers.,Funi e tronchi di legno come rulli.
 SRC_h_rollers,"NurTime volunteer trial, Gergei, autumn 2023 (L'Unione Sarda, 13 Nov 2023, p. 21, ""Funi e tronchi per un menhir""); photo only, no measurements. Rollers are not in the model.","Prova dei volontari NurTime, Gergei, autunno 2023 (L'Unione Sarda, 13 nov 2023, p. 21, ""Funi e tronchi per un menhir""); solo foto, nessuna misura. I rulli non sono nel modello."
 SRCLINE_h_oxen,Oxen pulling a sledge.,Buoi che tirano una slitta.
-SRC_h_oxen,"Literature-family scenario S3e_oxen (Boswinkel 2021: 52, 110-112), rated 2: cattle traction probably uncommon before the Late Bronze Age. Not in MR_P10; NurTime has not documented it.","Scenario di letteratura S3e_oxen (Boswinkel 2021: 52, 110-112), voto 2: la trazione bovina era probabilmente rara prima del Bronzo Recente. Non in MR_P10; NurTime non l'ha documentata."
+SRC_h_oxen,"Literature-family scenario S3e_oxen (Boswinkel 2021: 52, 110-112), rated 2: cattle traction probably uncommon before the Late Bronze Age. Not in MR_P10; NurTime has not documented it.
+
+[b]Game rule:[/b] the fodder (1.6 kg per team per day) and the number of teams (6, or 12 in level 2) are game rules, not model values. Version 0.2 lowered the fodder from 2 kg so that a far quarry with oxen can be won with neighbours' help. Pull, speed, teams per block and drovers are unchanged model values.","Scenario di letteratura S3e_oxen (Boswinkel 2021: 52, 110-112), voto 2: la trazione bovina era probabilmente rara prima del Bronzo Recente. Non in MR_P10; NurTime non l'ha documentata.
+
+[b]Regola di gioco:[/b] il foraggio (1,6 kg per coppia al giorno) e il numero di coppie (6, o 12 nel livello 2) sono regole di gioco, non valori del modello. La versione 0.2 ha ridotto il foraggio da 2 kg perché una cava lontana con i buoi si possa vincere con l'aiuto dei vicini. Trazione, velocità, coppie per blocco e conducenti sono valori del modello, invariati."
 SRCLINE_l_lever,"Block levered up the face, course by course.","Blocco sollevato con le leve lungo la parete, filare per filare."
 SRC_l_lever,"Spec A6.6 lever rule for corridor nuraghi (Boswinkel 2021: 124); levering with wooden poles shown by NurTime at Is Perdas, Gergei, 2023 (videos on perdasnovas.it; no measurements).","Spec A6.6, regola delle leve per i nuraghi a corridoio (Boswinkel 2021: 124); leve di legno mostrate da NurTime a Is Perdas, Gergei, 2023 (video su perdasnovas.it; nessuna misura)."
 SRCLINE_l_stair,"Intramural stair, last metre levered.","Scala nel muro, ultimo metro con le leve."
@@ -132,8 +137,8 @@ ALERT_FOOD_LOW,"Food is running low! Fewer builders, or ask for help (helpers br
 VILLAGE_hill,Village on the hill,Villaggio sulla collina
 VILLAGE_river,Village by the river,Villaggio sul fiume
 VILLAGE_plain,Village on the plain,Villaggio della piana
-VILLAGE_LINE,%.0f km away · %d helpers · trust in you %.2f · busy for %d days · chance of yes %d%%,a %.0f km · %d aiutanti · fiducia in te %.2f · occupato per %d giorni · probabilità di sì %d%%
-ASK_EXPLAIN,"A village says yes more often if it trusts you, is not busy with its own tower and lives close. Helpers stay 10 days and bring their own food.","Un villaggio dice sì più spesso se si fida di te, non è occupato con la sua torre e abita vicino. Gli aiutanti restano 10 giorni e portano il loro cibo."
+VILLAGE_LINE,%.0f km away · %d helpers · this village's trust in you %.2f · busy for %d days · chance of yes %d%%,a %.0f km · %d aiutanti · fiducia di questo villaggio in te %.2f · occupato per %d giorni · probabilità di sì %d%%
+ASK_EXPLAIN,"A village says yes more often if it trusts you, is not busy with its own tower and lives close. Each village keeps its own trust in you. Helpers stay 10 days and bring their own food.","Un villaggio dice sì più spesso se si fida di te, non è occupato con la sua torre e abita vicino. Ogni villaggio ha la sua fiducia in te. Gli aiutanti restano 10 giorni e portano il loro cibo."
 ASK,Ask,Chiedi
 ASK_WAIT,Ask again in %d days,Richiedi tra %d giorni
 ASK_YES_T,They said yes!,Hanno detto sì!
@@ -142,8 +147,8 @@ ASK_NO_T,They said no,Hanno detto no
 ASK_NO,"%s cannot help now. Maybe they are busy, far away, or do not trust you enough yet.","%s ora non può aiutarti. Forse è occupato, lontano, o non si fida ancora abbastanza."
 REQ_T,A neighbour asks for help,Un vicino chiede aiuto
 REQ_BODY,%s asks you for %d of your builders for %d days.,%s ti chiede %d dei tuoi costruttori per %d giorni.
-REQ_NOTE_OWE,"They helped you before. If you refuse, their trust in you drops (−0.2). If you help, it rises (+0.1).","Ti hanno già aiutato. Se rifiuti, la loro fiducia in te cala (−0,2). Se aiuti, sale (+0,1)."
-REQ_NOTE_FREE,"If you help, their trust in you rises (+0.1) and they say yes more often later.","Se aiuti, la loro fiducia in te sale (+0,1) e in seguito diranno sì più spesso."
+REQ_NOTE_OWE,"They helped you before. If you refuse, their trust in you drops (−0.2); the other villages' trust does not change. If you help, it rises (+0.1).","Ti hanno già aiutato. Se rifiuti, la loro fiducia in te cala (−0,2); la fiducia degli altri villaggi non cambia. Se aiuti, sale (+0,1)."
+REQ_NOTE_FREE,"If you help, their trust in you rises (+0.1) and they say yes more often later. They have not helped you yet, so refusing changes nothing, with them or with anyone else.","Se aiuti, la loro fiducia in te sale (+0,1) e in seguito diranno sì più spesso. Non ti hanno ancora aiutato, quindi rifiutare non cambia nulla, né con loro né con gli altri."
 REQ_YES,Send them builders,Manda i costruttori
 REQ_NO,Refuse,Rifiuta
 SEASON_T,Season %d is over,La stagione %d è finita
@@ -167,17 +172,17 @@ SOURCES_BODY,"[b]From the simulation (MODEL)[/b]
 • Dressing 10,400 person-hours and walling 5,600 person-hours per tower (Webster 1991: 852, Table 1: 1,300 and 700 man-days × 8 h; Abrams 1984). Half of walling is lifting (model rule), replaced by the lift method you choose.
 • Quarry: bedrock along joints 11.1 ph/m³ = 6,280 ph; scree 2.0 ph/m³ = 1,132 ph (Boswinkel 2021, Table 7.2).
 • Haul distances: 200 m (Borore, Webster) and 1,000 m (the model's near-site quarry limit).
-• Sledge on dry ground: friction 0.38, 30 kgf per person, so 6 people per 450 kg block (Boswinkel 2021: 124; Cotterell & Kamminga 1990 via Boswinkel 2021); drag 0.27 m/s, walk back 1.39 m/s, loading 0.25 h (model transport settings).
+• Sledge on dry ground: friction 0.38, 30 kgf per person, so 6 people per 450 kg block (Boswinkel 2021: 124; Cotterell & Kamminga 1990 via Boswinkel 2021); drag 0.27 m/s, walk back 1.39 m/s, loading 0.25 h (audited island-model transport settings; the block-level model's 0.6 m/s is not used).
 • Oxen: 515 N per ox, 2 teams per 450 kg block, 2 people per team, 0.75 m/s (Boswinkel 2021: 52; Barwell & Ayre 1982).
 • Lifting: lever 0.37 ph per block per course (Boswinkel 2021: 116, 124) = 6,537 ph; stair, last metre levered (Laner 1999) = 1,111 ph; earth ramp built and removed = 19,141 ph (Boswinkel 2021: 122-123; Turner 2018; Lacquement 2009).
 • Builders = 0.4 × residents (Webster 1991: 854). Village size: 40 people for one tower, 110 for three (model ranges 5-40 and 110-185; Webster 1991: 853).
 • Food ration 1 kg per person per day (model food scenario S12).
-• Help: chance of yes = 1 / (1 + e^−x), x = 2 × trust − 0.05 × busy days − 0.2 × km. Trust starts at 0.5; +0.1 when you help; −0.2 when you refuse a village that helped you. (Model help and trust rules, assumptions of the model.)
+• Help: chance of yes = 1 / (1 + e^−x), x = 2 × trust − 0.05 × busy days − 0.2 × km. Trust starts at 0.5; +0.1 when you help; −0.2 when you refuse a village that helped you. Trust is kept per village: a refusal changes only the trust of the village you refused. (Model help and trust rules, assumptions of the model.)
 • For comparison: in the block-level model, 50 builders finish one tower in 64 working days.
 
 [b]Game rules (not from the model)[/b]
 • Food stores at the start and harvest each new season: 1,600 kg (level 1), 3,600 kg (level 2).
-• Recruiting: 5 kg of food per new builder. Oxen fodder: 2 kg per team per day. Ox teams available: 6 (level 1), 12 (level 2).
+• Recruiting: 5 kg of food per new builder. Oxen fodder: 1.6 kg per team per day (lowered from 2 kg in version 0.2). Ox teams available: 6 (level 1), 12 (level 2).
 • Rollers: 4 people per block (no measurements exist). Pulley: 1,400 ph plus 150 kg of stores.
 • Neighbouring villages: 20/30/50 people (level 1), 40/60/110 (level 2), at 2, 5 and 8 km; their own work at the start: 15, 0 and 30 days (20, 0, 40 in level 2). Helping you adds 10 days to their work.
 • Helpers stay 10 days and bring their own food; you can ask the same village again after 10 days.
@@ -195,17 +200,17 @@ Game made with Godot Engine (MIT licence). Drawings made in code; no third-party
 • Sbozzatura 10.400 ore-persona e muratura 5.600 ore-persona per torre (Webster 1991: 852, Table 1: 1.300 e 700 giornate × 8 h; Abrams 1984). Metà della muratura è sollevamento (regola del modello), sostituito dal metodo che scegli.
 • Cava: roccia lungo le fratture 11,1 ore-persona/m³ = 6.280; detrito 2,0 ore-persona/m³ = 1.132 (Boswinkel 2021, Table 7.2).
 • Distanze: 200 m (Borore, Webster) e 1.000 m (limite del modello per le cave vicine).
-• Slitta su terreno asciutto: attrito 0,38, 30 kgf a persona, quindi 6 persone per un blocco di 450 kg (Boswinkel 2021: 124); traino 0,27 m/s, ritorno a piedi 1,39 m/s, carico 0,25 h (impostazioni di trasporto del modello).
+• Slitta su terreno asciutto: attrito 0,38, 30 kgf a persona, quindi 6 persone per un blocco di 450 kg (Boswinkel 2021: 124); traino 0,27 m/s, ritorno a piedi 1,39 m/s, carico 0,25 h (impostazioni di trasporto verificate del modello dell'isola; i 0,6 m/s del modello a blocchi non sono usati).
 • Buoi: 515 N per bue, 2 coppie per blocco di 450 kg, 2 persone per coppia, 0,75 m/s (Boswinkel 2021: 52; Barwell & Ayre 1982).
 • Sollevamento: leve 0,37 ore-persona per blocco per filare (Boswinkel 2021: 116, 124) = 6.537; scala, ultimo metro con le leve (Laner 1999) = 1.111; rampa di terra costruita e rimossa = 19.141 (Boswinkel 2021: 122-123; Turner 2018; Lacquement 2009).
 • Costruttori = 0,4 × abitanti (Webster 1991: 854). Villaggio: 40 persone per una torre, 110 per tre (intervalli del modello 5-40 e 110-185; Webster 1991: 853).
 • Razione 1 kg di cibo a persona al giorno (scenario alimentare S12 del modello).
-• Aiuto: probabilità di sì = 1 / (1 + e^−x), x = 2 × fiducia − 0,05 × giorni occupati − 0,2 × km. Fiducia iniziale 0,5; +0,1 se aiuti; −0,2 se rifiuti un villaggio che ti ha aiutato. (Regole di aiuto e fiducia del modello, ipotesi del modello.)
+• Aiuto: probabilità di sì = 1 / (1 + e^−x), x = 2 × fiducia − 0,05 × giorni occupati − 0,2 × km. Fiducia iniziale 0,5; +0,1 se aiuti; −0,2 se rifiuti un villaggio che ti ha aiutato. La fiducia vale per ogni villaggio: un rifiuto cambia solo la fiducia del villaggio che hai rifiutato. (Regole di aiuto e fiducia del modello, ipotesi del modello.)
 • Per confronto: nel modello a blocchi 50 costruttori finiscono una torre in 64 giorni lavorativi.
 
 [b]Regole di gioco (non dal modello)[/b]
 • Scorte iniziali e raccolto a ogni nuova stagione: 1.600 kg (livello 1), 3.600 kg (livello 2).
-• Reclutamento: 5 kg di cibo per ogni nuovo costruttore. Foraggio: 2 kg per coppia di buoi al giorno. Coppie disponibili: 6 (livello 1), 12 (livello 2).
+• Reclutamento: 5 kg di cibo per ogni nuovo costruttore. Foraggio: 1,6 kg per coppia di buoi al giorno (ridotto da 2 kg nella versione 0.2). Coppie disponibili: 6 (livello 1), 12 (livello 2).
 • Rulli: 4 persone per blocco (non esistono misure). Carrucola: 1.400 ore-persona più 150 kg di scorte.
 • Villaggi vicini: 20/30/50 persone (livello 1), 40/60/110 (livello 2), a 2, 5 e 8 km; lavoro proprio all'inizio: 15, 0 e 30 giorni (20, 0, 40 nel livello 2). Aiutarti aggiunge 10 giorni al loro lavoro.
 • Gli aiutanti restano 10 giorni e portano il loro cibo; puoi richiedere allo stesso villaggio dopo 10 giorni.

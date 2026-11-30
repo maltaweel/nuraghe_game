@@ -49,8 +49,6 @@ func _draw() -> void:
 		p.y += sin(f * PI) * 30.0
 		pts.append(p)
 	draw_polyline(pts, Color(0.75, 0.68, 0.50), 14.0)
-	var label := "200 m" if not far else "1 km"
-	draw_string(get_theme_default_font(), pts[6] + Vector2(-30, 44), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color(0.3, 0.26, 0.2))
 	# stone piles: quarried (at the quarry) and hauled + dressed (in the yard)
 	_pile(Vector2(qx + 70 * qs, qy + 34 * qs), sim.quarried, qs)
 	_pile(Vector2(tower_x - 150, ground_y + 60), sim.hauled + sim.dressed, 1.0)
@@ -91,6 +89,26 @@ func _draw() -> void:
 		for k in 3:
 			var x := cx - 30 + k * 30 + sin(t * 2.0 + k) * 6
 			_person(Vector2(x, top_y - 4))
+	_haul_label(path_a.x, path_b.x, ground_y, H, "200 m" if not far else "1 km")
+
+
+func _haul_label(x0: float, x1: float, ground_y: float, H: float, text: String) -> void:
+	# v0.2: the distance label used to sit on the stone pile in the yard. It is now a dimension line with a
+	# label on a pale tag in the lower ground band, below the piles, towers and the moving sledges, drawn last.
+	var font := get_theme_default_font()
+	var fs := 24
+	var tw := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var y := clampf(maxf(ground_y + 112.0, H * 0.93), 0.0, H - 10.0)   # baseline of the text
+	var cx := (x0 + x1) / 2.0
+	var line_y := y - 9.0
+	var ink := Color(0.3, 0.26, 0.2)
+	draw_line(Vector2(x0, line_y), Vector2(cx - tw / 2 - 12, line_y), ink, 2.0)
+	draw_line(Vector2(cx + tw / 2 + 12, line_y), Vector2(x1, line_y), ink, 2.0)
+	draw_line(Vector2(x0, line_y - 8), Vector2(x0, line_y + 8), ink, 2.0)
+	draw_line(Vector2(x1, line_y - 8), Vector2(x1, line_y + 8), ink, 2.0)
+	var box := Rect2(cx - tw / 2 - 8, y - fs, tw + 16, fs + 8)
+	draw_rect(box, Color(0.98, 0.95, 0.88, 0.92))
+	draw_string(font, Vector2(cx - tw / 2, y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, ink)
 
 
 func _height_frac(p: float) -> float:

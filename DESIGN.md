@@ -1,8 +1,24 @@
 # Build a Nuraghe: design, rules and the source of every number
 
-Prototype v0.1.0, Godot 4.7.2. Local only: nothing is published or hosted.
+Prototype v0.2.0, Godot 4.7.2.
 
-## The brief (Mark's words, kept)
+## Changes in v0.2.0 (decided by the project lead)
+1. **Haul speed kept** at the audited island-model value 0.27 m/s (`transport.drag_speed_ms`). The sledge card,
+   its source card, About and Sources now say so (the source card no longer cites SCOPE rule 5, which is the
+   block-level model's 0.6 m/s).
+2. **Refusal costs standing only with the village you refused.** Trust was already kept per village in the code
+   (`neighbours[i].trust`, the model's pairwise T(j,i)); the help text now says so (How to play, the request
+   dialog, the ask list: "this village's trust in you", Sources). Refusing a village that never helped you still
+   changes nothing.
+3. **Oxen fodder lowered from 2.0 to 1.6 kg per team per day (game rule)** so that far quarry + oxen can be won
+   with help. Model parameters (pull, speed, teams per block, drovers) are unchanged; ox teams available stay 6 / 12.
+   The oxen card and its source card carry a GAME RULE chip and say what changed (EN and IT).
+4. **Haul distance label** ("200 m" / "1 km") no longer sits on the stone pile in the yard: it is drawn as a
+   dimension line in the lower ground band, on top of everything (checked at 390x844).
+5. Version 0.2.0 on the menu, in the strategy record (`game_version`), `project.godot`, the Android preset, and a
+   `<meta name="game-version">` in the web page's head.
+
+## The brief (the project lead's words, kept)
 - "you have to get a team of oxen or builders together, you chose how to build the nuraghe, you have to finish the
   nuraghe say in 2-3 years (90 day years) otherwise you lose"
 - "build a nuraghe from a local or nearby quarry"
@@ -21,12 +37,13 @@ Prototype v0.1.0, Godot 4.7.2. Local only: nothing is published or hosted.
    the model's four stages, quarry -> haul -> dress -> set (SCOPE rule 2), with the block model's task priority
    set > haul > dress > quarry. The tower rises course by course (16 courses of 0.9 m on 14 m).
    - **Builders**: recruit from your village (+/-). Each costs 5 kg of food to join and eats 1 kg a day.
-   - **Ox teams** (oxen haul only): each eats 2 kg of fodder a day; each block needs 2 teams.
+   - **Ox teams** (oxen haul only): each eats 1.6 kg of fodder a day (game rule; 2 kg in v0.1); each block needs 2 teams.
    - **Ask for help**: each village shows its distance, its helpers, its trust in you, how busy it is and the
      chance of yes. In-game line: "A village says yes more often if it trusts you, is not busy with its own tower
      and lives close."
    - **Neighbours ask you**: send a quarter of your builders for 10 days (trust +0.1) or refuse (trust -0.2 if that
-     village helped you before; no change otherwise).
+     village helped you before; no change otherwise). Trust is per village: a refusal changes only the trust of the
+     village you refused, never the others'.
    - A day without enough food: nobody works and a quarter of the builders go home.
    - Between seasons the harvest refills the stores.
 4. **End**: win ("The nuraghe stands!") when the last block is set; lose ("The season ended — the walls stand
@@ -38,7 +55,7 @@ tower alone in two seasons with any choice (tests/balance.gd: 0 wins out of 30 f
 help, and help depends on trust, how busy the neighbours are and distance, as in the model.
 
 ## Game variable -> model parameter
-Config = `protocol_paper/zeynep_branch_stage/config/config_full_audited.yaml`; code = `.../code/` (read-only).
+Config = `model/config/config_full_audited.yaml`; code = `.../code/` (read-only).
 `tools/derive_numbers.py` imports the model's own `lit.py` functions and prints the derived values
 (`tools/derived_numbers.json`).
 
@@ -64,7 +81,7 @@ Config = `protocol_paper/zeynep_branch_stage/config/config_full_audited.yaml`; c
 | haul: rollers | no model equivalent (DEMONSTRATED, no measurements) | game rule: 4 people per block |
 | haul: oxen | `S3e_oxen` -> `lit_scenarios.oxen`: `pull_N_per_ox` 515, `yoke_efficiency` [0.95, 0.80, 0.63], `speed_ms`/`return_speed_ms` 0.75, `men_per_team` 2, mu 0.3; yokes per block = `lit.oxen_yokes(450 kg)` | 2 teams + 4 people per block |
 | ox teams available | none | game rule: 6 / 12 |
-| fodder | none | game rule: 2 kg per team per day |
+| fodder | none | game rule: 1.6 kg per team per day (v0.1: 2 kg) |
 | village size | `mr_work_party.residents_by_towers` (TWR 1: 5-40; TWR 3: 110-185) | 40 / 110 (40 = top of range, Webster 1991: 853; 110 = bottom) |
 | builders available | `mr_work_party.adult_share` 0.4 x residents | 16 / 44 |
 | builders you recruit | the model uses all of them (`builders_rule`); in the game you choose how many | player choice |
@@ -74,7 +91,7 @@ Config = `protocol_paper/zeynep_branch_stage/config/config_full_audited.yaml`; c
 | ask a village | `alliance.request()`: P(yes) = sigmoid(`beta0` 0 + `beta1` 2.0 x T(j,i) - `beta2` 0.05 x backlog_days(j) - `beta3` 0.2 x km) | same formula |
 | trust start | `alliance.trust0` | 0.5 |
 | you help a village that asked | `alliance.delta_up`: asker's trust in the helper + 0.1 | +0.1 |
-| you refuse a village that helped you | `alliance.delta_down` (only when the refuser had received help from the asker) | -0.2 |
+| you refuse a village that helped you | `alliance.delta_down` (only when the refuser had received help from the asker); trust is pairwise T(j,i), so only the refused village's trust changes | -0.2, that village only |
 | you refuse a village that never helped you | model: no trust change | no change |
 | neighbour busy days | `backlog_days(j)` = remaining task hours / capacity; helping adds to it | game rule: start 15 / 0 / 30 (L2: 20 / 0 / 40), -1 per day, +10 when they help |
 | neighbour distance | straight-line km, within `alliance.R_m` 10 km | game rule: 2, 5, 8 km |
@@ -93,7 +110,7 @@ MODEL = in the simulation's audited config/code. Derived = computed from model v
 |---|---|---|
 | working day | 8 h | MODEL `hours_per_day` |
 | season | 90 working days = 1 year | MODEL `alliance.season_days` (NUR 185; Renfrew 1973 via Webster 1991) |
-| deadline L1 / L2 | 2 / 3 seasons | game rule (Mark's brief: 2-3 years) |
+| deadline L1 / L2 | 2 / 3 seasons | game rule (the brief: 2-3 years) |
 | stone per tower | 1,350 t | MODEL `stone.tonnes_per_tower` (Webster 1991) |
 | block | 450 kg | MODEL `stone.block_median_kg` (Webster 1991) |
 | blocks per tower | 3,000 | derived 1,350 t / 450 kg (Webster 1991: ~3,000) |
@@ -119,7 +136,7 @@ MODEL = in the simulation's audited config/code. Derived = computed from model v
 | ox speed | 0.75 m/s both ways | MODEL `oxen.speed_ms` (GEN 69, 203); return speed FREE in the model |
 | drovers | 2 per team | MODEL `oxen.men_per_team` (DeLaine, GEN 69) |
 | ox teams available | 6 / 12 | game rule |
-| fodder | 2 kg per team per day | game rule |
+| fodder | 1.6 kg per team per day | game rule (v0.2; was 2 kg) |
 | village | 40 / 110 people | MODEL ranges `mr_work_party.residents_by_towers` (Webster 1991: 853); the value in the range is a game choice |
 | adult share | 0.4 | MODEL `mr_work_party.adult_share` (Webster 1991: 854, Table 2 n. 4) |
 | starting builders | 10 / 30 | game rule |
@@ -127,7 +144,7 @@ MODEL = in the simulation's audited config/code. Derived = computed from model v
 | stores and harvest | 1,600 / 3,600 kg per season | game rule |
 | recruiting | 5 kg per builder | game rule |
 | acceptance | sigmoid(0 + 2.0 T - 0.05 backlog - 0.2 km) | MODEL `alliance.beta0..beta3` (FREE in the model) |
-| trust | 0.5 start, +0.1, -0.2 | MODEL `trust0`, `delta_up`, `delta_down` (FREE in the model) |
+| trust | 0.5 start, +0.1, -0.2, per village | MODEL `trust0`, `delta_up`, `delta_down` (FREE in the model) |
 | neighbour distances | 2, 5, 8 km | game rule (inside MODEL `R_m` 10 km) |
 | neighbour sizes | 20/30/50; 40/60/110 people | game rule |
 | neighbour busy days | 15/0/30; 20/0/40; +10 per help | game rule (the mechanism is MODEL `backlog_days`) |
@@ -141,9 +158,10 @@ MODEL = in the simulation's audited config/code. Derived = computed from model v
 **Note on haul speed.** The viz3d block model (README "What is sourced") uses 0.6 m/s loaded (SCOPE rule 5) and
 100 kg per person; that is where "50 builders, 64 days" comes from. The game follows the audited island config
 (0.27 m/s; sledge on dry ground 30 kgf / 0.38), because strategy records are meant to be run there. With the
-README rates the haul would be about half as costly.
+README rates the haul would be about half as costly. v0.2: the project lead decided to keep the audited 0.27 m/s; the game says
+so on the sledge card, its source card, About and Sources.
 
-## Balance (tests/balance.gd, 30 seeds per cell)
+## Balance (tests/balance.gd, 30 seeds per cell; v0.2.0, rerun 2026-11-30)
 Three bots: *alone* (all builders, never asks, refuses requests), *asker* (asks whenever possible, refuses requests),
 *social* (asks and helps back). Level 1, selected rows (win rate):
 
@@ -152,17 +170,30 @@ Three bots: *alone* (all builders, never asks, refuses requests), *asker* (asks 
 | near / sledge / stair | 29,514 | 0/30 | 30/30 | 30/30 |
 | near / sledge / lever | 34,940 | 0/30 | 30/30 | 30/30 |
 | near / rollers / stair | 26,539 | 0/30 | 30/30 | 30/30 |
-| near / oxen / stair | 25,368 | 0/30 | 19/30 | 26/30 |
+| near / oxen / stair | 25,368 | 0/30 | 27/30 | 29/30 |
 | near / sledge / ramp | 47,544 | 0/30 | 4/30 | 19/30 |
 | far / sledge / stair | 42,058 | 0/30 | 18/30 | 28/30 |
-| far / oxen / any | 27-45k | 0/30 | 0/30 | 0/30 |
+| far / oxen / stair | 27,331 | 0/30 | 0/30 | 10/30 |
+| far / oxen / lever | 32,757 | 0/30 | 0/30 | 3/30 |
+| far / oxen / pulley | 27,620 | 0/30 | 0/30 | 0/30 |
+| far / oxen / ramp | 45,361 | 0/30 | 0/30 | 0/30 |
 | far / sledge / ramp | 60,087 | 0/30 | 0/30 | 0/30 |
 
+Only the oxen rows changed from v0.1 (v0.1: near/oxen/stair 0 / 19 / 26; far/oxen/any 0 / 0 / 0). With a second
+seed set (5000-5029) far/oxen/stair gives 0 / 0 / 11, so the result is not a seed artefact.
 Level 2 is similar with longer games; only near / rollers / stair (a game-rule method) can be won alone.
+Level 2 far / oxen stays 0/30 for every bot (12 teams for 9,000 blocks; a social bot would need about 1 kg of
+fodder per team per day to win there). Not changed in v0.2: the brief targeted level 1.
 The bots ask every village the moment they can; a human asks less, so real games are harder (the scripted
-browser test lost the "good" combination at 97% because it recruited late and asked every 3 days).
-Far + oxen always loses: hauling 1 km needs ~6,000 ox-team hours per tower and fodder for 6 teams empties the
-stores. This is a game-rule outcome (fodder and team count are game rules), see the open questions.
+browser test lost the "good" combination at 97% in v0.1 because it recruited late and asked every 3 days).
+
+**Far + oxen (v0.2).** Hauling 1 km needs ~5,950 ox-team hours per tower (6 teams for ~124 of the 180 days), and
+at 2 kg per team per day the fodder emptied the food stores, so far + oxen always lost. Fodder per team is a game
+rule (the model has no fodder), so v0.2 lowers it to 1.6 kg; the model's ox parameters are untouched. Tuning
+(level 1, social bot, far/oxen/stair): 2.0 kg -> 0/30, 1.8 -> 0, 1.7 -> 3, **1.6 -> 10**, 1.5 -> 18, 1.4 -> 24.
+1.6 kg makes far + oxen + stair a clear minority win (about one game in three) only if you ask for help **and**
+help back; asking without helping back (asker) and building alone still lose every time. A separate per-season
+fodder store (160 kg) gave a similar result (12/30) but needs a new HUD line, so the single-number change was kept.
 
 ## What is simplified
 - Every block weighs the median 450 kg (the model draws lognormal blocks, 60-2,400 kg, and crews scale with mass).
@@ -179,3 +210,13 @@ stores. This is a game-rule outcome (fodder and team count are game rules), see 
   (`tests/out_it/30_level2_day150.png`). Italian menu and About: `tests/out_it/20_menu_it.png`, `21_about_it.png`.
 - Network: only the game's own files; the only other request is the local `blob:` of the strategy download.
   Storage: no cookies, no localStorage; Cache Storage (PWA) and an empty IndexedDB `/userfs` (Godot runtime).
+
+### v0.2.0 (same setup, `tests/web_v02.js` and `tests/web_test.js`)
+- Win path still possible: near / rollers / stair, `web_test.js win`, won on day 147 of 180.
+- Far / oxen / stair, played by `web_v02.js` (16 builders, 6 ox teams, asks once a day, helps back, refuses one
+  request from a village that had helped): lost at 90% built on day 180. Refusing the river village took its trust
+  from 0.50 to 0.30; the hill and plain villages stayed at 0.50.
+- Network: only the game's own files plus the local `blob:` of the strategy download; no cookies, no localStorage.
+- Screenshots in `tests/out_v02/`: menu with v0.2.0, haul choice with the oxen GAME RULE chip, oxen source card,
+  mid-game with the new "1 km" label, the request dialog, the ask list after a refusal (per-village trust), the
+  end screens.

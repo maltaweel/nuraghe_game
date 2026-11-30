@@ -150,6 +150,16 @@ func _tag(tag: String) -> PanelContainer:
 	return p
 
 
+func _tag_row(key: String) -> HBoxContainer:
+	# the evidence tag, plus a GAME RULE chip when a game rule shapes the choice (N.RULE_TAGS)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	row.add_child(_tag(N.TAGS[key]))
+	if N.RULE_TAGS.has(key):
+		row.add_child(_tag(N.RULE_TAGS[key]))
+	return row
+
+
 func fmt(n: float) -> String:
 	var s := str(int(round(n)))
 	var neg := s.begins_with("-")
@@ -275,7 +285,7 @@ func show_choice(kind: String) -> void:
 		v.add_theme_constant_override("separation", 10)
 		card.add_child(v)
 		v.add_child(_label(tr("OPT_" + key), 32, INK))
-		v.add_child(_tag(N.TAGS[key]))
+		v.add_child(_tag_row(key))
 		v.add_child(_label(tr("EFF_" + key), 25))
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 12)
@@ -288,8 +298,7 @@ func show_choice(kind: String) -> void:
 
 func show_source_card(key: String) -> void:
 	var tag: String = N.TAGS[key]
-	var extra := HBoxContainer.new()
-	extra.add_child(_tag(tag))
+	var extra := _tag_row(key)
 	show_modal(tr("OPT_" + key), "[b]" + tr("SRCLINE_" + key) + "[/b]\n\n" + tr("SRC_" + key) +
 		"\n\n[i]" + tr("TAGDESC_" + tag.split(" ")[0].replace("-", "")) + "[/i]", [[tr("CLOSE"), close_modal]], extra)
 
@@ -572,7 +581,10 @@ func _js_probe(_args) -> void:
 			out.buttons.append({"text": b.text, "x": r.get_center().x, "y": r.get_center().y})
 	if sim:
 		out.state = {"day": sim.day, "result": sim.result, "progress": sim.progress(), "stores": sim.stores,
-			"builders": sim.builders, "pending": not sim.pending.is_empty(), "modal": modal != null}
+			"builders": sim.builders, "pending": not sim.pending.is_empty(), "modal": modal != null,
+			"yokes": sim.yokes, "trust": sim.neighbours.map(func(nb): return snappedf(nb.trust, 0.01)),
+			"helped_me": sim.neighbours.map(func(nb): return nb.helped_me),
+			"pending_village": int(sim.pending.get("i", -1))}
 	out.record = record_text
 	JavaScriptBridge.get_interface("window").nuraghe_out = JSON.stringify(out)
 

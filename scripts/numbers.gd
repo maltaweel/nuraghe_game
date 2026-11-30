@@ -1,10 +1,10 @@
 extends RefCounted
 class_name N
 ## Every number the game uses. MODEL = copied or derived from the simulation's audited config
-## (protocol_paper/zeynep_branch_stage/config/config_full_audited.yaml, via tools/derive_numbers.py).
+## (model/config/config_full_audited.yaml, via tools/derive_numbers.py).
 ## GAME = a game rule, not from the model. DESIGN.md lists each one with its source.
 
-const GAME_VERSION := "0.1.0"
+const GAME_VERSION := "0.2.0"
 
 # --- time (MODEL)
 const HOURS_PER_DAY := 8.0          # hours_per_day
@@ -54,7 +54,7 @@ const BETA3 := 0.2
 
 # --- food (MODEL ration; the rest GAME)
 const RATION_KG := 1.0          # MOST_REALISTIC_S12_central food_cap.ration_kg
-const FODDER_KG_PER_YOKE := 2.0 # GAME
+const FODDER_KG_PER_YOKE := 1.6 # GAME (v0.2: was 2.0; lowered so far quarry + oxen can be won with help)
 const RECRUIT_KG := 5.0         # GAME: a welcome meal per new builder
 const PULLEY_KG := 150.0        # GAME: timber and rope for the frame (paid once)
 const HELP_DAYS := 10           # GAME: helpers stay this many working days
@@ -93,8 +93,11 @@ const TAGS := {
 	"h_sledge": "MODEL", "h_rollers": "DEMONSTRATED", "h_oxen": "HYPOTHESIS",
 	"l_lever": "MODEL + DEMONSTRATED", "l_stair": "MODEL", "l_ramp": "HYPOTHESIS", "l_pulley": "WHAT-IF",
 }
+# second chip for choices whose outcome depends on a game rule (v0.2: oxen fodder)
+const RULE_TAGS := {"h_oxen": "GAME-RULE"}
 const TAG_COLOURS := {
 	"MODEL": Color(0.16, 0.45, 0.30), "DEMONSTRATED": Color(0.15, 0.36, 0.62),
 	"HYPOTHESIS": Color(0.72, 0.45, 0.06), "WHAT-IF": Color(0.62, 0.18, 0.40),
 	"MODEL + DEMONSTRATED": Color(0.16, 0.45, 0.30),
+	"GAME-RULE": Color(0.40, 0.36, 0.32),
 }

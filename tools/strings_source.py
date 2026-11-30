@@ -34,7 +34,7 @@ s("HOWTO_BODY",
 
 [b]3. Ask for help.[/b] Neighbouring villages say yes or no. They say yes more often if they trust you, are not busy with their own tower and live close. Their helpers bring their own food.
 
-[b]4. Help them back.[/b] Neighbours will ask you for builders too. Help them and they trust you more. Refuse a village that helped you and its trust in you drops.
+[b]4. Help them back.[/b] Neighbours will ask you for builders too. Help them and they trust you more. Refuse a village that helped you and its trust in you drops. Trust is kept village by village: a refusal costs you standing only with the village you refused, not with the others.
 
 At the end you get [b]your strategy[/b]: a record of your choices that could one day be run in the research simulation.""",
 """[b]Obiettivo:[/b] posa tutti i blocchi del nuraghe prima che finisca l'ultima stagione. Una stagione è di 90 giorni lavorativi (un anno).
@@ -45,15 +45,15 @@ At the end you get [b]your strategy[/b]: a record of your choices that could one
 
 [b]3. Chiedi aiuto.[/b] I villaggi vicini dicono sì o no. Dicono sì più spesso se si fidano di te, se non sono occupati con la loro torre e se abitano vicino. I loro aiutanti portano il proprio cibo.
 
-[b]4. Ricambia.[/b] Anche i vicini ti chiederanno costruttori. Se li aiuti si fidano di più. Se rifiuti un villaggio che ti ha aiutato, la sua fiducia cala.
+[b]4. Ricambia.[/b] Anche i vicini ti chiederanno costruttori. Se li aiuti si fidano di più. Se rifiuti un villaggio che ti ha aiutato, la sua fiducia cala. La fiducia vale villaggio per villaggio: un rifiuto ti costa solo con il villaggio che hai rifiutato, non con gli altri.
 
 Alla fine ricevi [b]la tua strategia[/b]: un resoconto delle tue scelte che un giorno potrebbe essere provato nella simulazione di ricerca.""")
 
 s("ABOUT_BODY",
-"""This game is based on an agent-based simulation of nuraghe construction (Repast4Py). Its labour numbers come from that model: how many person-hours it takes to quarry, haul, dress and set the stone of one tower, and how villages decide whether to help each other.
+"""This game is based on an agent-based simulation of nuraghe construction (Repast4Py). Its labour numbers come from that model: how many person-hours it takes to quarry, haul, dress and set the stone of one tower, and how villages decide whether to help each other. Hauling uses the audited island-model speed: a loaded sledge moves at 0.27 m/s.
 
 Every building method in the game carries a tag that says how strong the evidence is:""",
-"""Questo gioco si basa su una simulazione ad agenti della costruzione dei nuraghi (Repast4Py). I numeri del lavoro vengono da quel modello: quante ore-persona servono per cavare, trasportare, sbozzare e posare la pietra di una torre, e come i villaggi decidono se aiutarsi.
+"""Questo gioco si basa su una simulazione ad agenti della costruzione dei nuraghi (Repast4Py). I numeri del lavoro vengono da quel modello: quante ore-persona servono per cavare, trasportare, sbozzare e posare la pietra di una torre, e come i villaggi decidono se aiutarsi. Il trasporto usa la velocità verificata del modello dell'isola: una slitta carica si muove a 0,27 m/s.
 
 Ogni metodo di costruzione nel gioco ha un'etichetta che dice quanto è solida la prova:""")
 s("ABOUT_BODY2",
@@ -75,6 +75,7 @@ s("TAG_MODEL", "MODEL", "MODELLO")
 s("TAG_DEMONSTRATED", "DEMONSTRATED", "DIMOSTRATO")
 s("TAG_HYPOTHESIS", "HYPOTHESIS", "IPOTESI")
 s("TAG_WHATIF", "WHAT-IF", "E SE")
+s("TAG_GAMERULE", "GAME RULE", "REGOLA DI GIOCO")
 s("TAG_MODEL_DEMONSTRATED", "MODEL + DEMONSTRATED", "MODELLO + DIMOSTRATO")
 s("TAGDESC_MODEL", "in our simulation", "nella nostra simulazione")
 s("TAGDESC_DEMONSTRATED", "experimental archaeology shown, no measurements", "mostrato dall'archeologia sperimentale, senza misure")
@@ -110,12 +111,12 @@ s("EFF_q_near", "200 m to haul. Splitting bedrock along its joints is slow: 6,28
   "200 m di trasporto. Spaccare la roccia lungo le fratture è lento: 6.280 ore-persona di cava per torre.")
 s("EFF_q_far", "1 km to haul, 5 times farther. Loose boulders are quick to collect: 1,132 person-hours per tower.",
   "1 km di trasporto, 5 volte più lontano. I massi sciolti si raccolgono in fretta: 1.132 ore-persona per torre.")
-s("EFF_h_sledge", "6 people drag each 450 kg block at 0.27 m/s and walk back.",
-  "6 persone trascinano ogni blocco di 450 kg a 0,27 m/s e tornano a piedi.")
+s("EFF_h_sledge", "6 people drag each 450 kg block at 0.27 m/s (the audited island-model value) and walk back.",
+  "6 persone trascinano ogni blocco di 450 kg a 0,27 m/s (il valore verificato del modello dell'isola) e tornano a piedi.")
 s("EFF_h_rollers", "Game guess: 4 people per block. Nobody has measured it.",
   "Stima di gioco: 4 persone per blocco. Nessuno l'ha misurato.")
-s("EFF_h_oxen", "2 ox teams and 4 drovers per block, at 0.75 m/s. Each team eats 2 kg of fodder a day (game rule), and you need enough teams.",
-  "2 coppie di buoi e 4 conducenti per blocco, a 0,75 m/s. Ogni coppia mangia 2 kg di foraggio al giorno (regola di gioco), e ne servono abbastanza.")
+s("EFF_h_oxen", "2 ox teams and 4 drovers per block, at 0.75 m/s (model). Each team eats 1.6 kg of fodder a day: a game rule, lowered from 2 kg in version 0.2. You need enough teams.",
+  "2 coppie di buoi e 4 conducenti per blocco, a 0,75 m/s (modello). Ogni coppia mangia 1,6 kg di foraggio al giorno: una regola di gioco, ridotta da 2 kg nella versione 0.2. Ne servono abbastanza.")
 s("EFF_l_lever", "6,537 person-hours per tower: every block is levered up the face, course by course.",
   "6.537 ore-persona per torre: ogni blocco sale lungo la parete con le leve, filare per filare.")
 s("EFF_l_stair", "1,111 person-hours per tower: blocks go up a stair inside the wall; only the last metre is levered.",
@@ -132,13 +133,14 @@ s("SRCLINE_q_far", "Collected boulders (scree), 2.0 ph/m³.", "Massi raccolti (d
 s("SRC_q_far", "Literature scenario S1a_scree (Boswinkel 2021, Table 7.2). The 1 km distance is the model's near-site quarry limit (1,000 m).",
   "Scenario di letteratura S1a_scree (Boswinkel 2021, Table 7.2). La distanza di 1 km è il limite del modello per le cave vicine (1.000 m).")
 s("SRCLINE_h_sledge", "Sledge dragged by a human crew on dry ground.", "Slitta trascinata da una squadra di persone su terreno asciutto.")
-s("SRC_h_sledge", "SCOPE rule 5; spec A6.2 (Boswinkel 2021: 124).", "SCOPE rule 5; spec A6.2 (Boswinkel 2021: 124).")
+s("SRC_h_sledge", "Speeds are the audited island-model values (transport settings): drag 0.27 m/s loaded, walk back 1.39 m/s, 0.25 h to load and unload (an assumption of the model, after Harris 2016). Crew: friction 0.38 on dry ground and 30 kgf per person, so 6 people per 450 kg block (spec A6.2; Boswinkel 2021: 124). The faster 0.6 m/s of the block-level model (SCOPE rule 5) is not used.",
+  "Le velocità sono i valori verificati del modello dell'isola (impostazioni di trasporto): traino 0,27 m/s a carico, ritorno a piedi 1,39 m/s, 0,25 h per caricare e scaricare (un'ipotesi del modello, da Harris 2016). Squadra: attrito 0,38 su terreno asciutto e 30 kgf a persona, quindi 6 persone per un blocco di 450 kg (spec A6.2; Boswinkel 2021: 124). I 0,6 m/s, più veloci, del modello a blocchi (SCOPE rule 5) non sono usati.")
 s("SRCLINE_h_rollers", "Ropes and wooden logs as rollers.", "Funi e tronchi di legno come rulli.")
 s("SRC_h_rollers", "NurTime volunteer trial, Gergei, autumn 2023 (L'Unione Sarda, 13 Nov 2023, p. 21, \"Funi e tronchi per un menhir\"); photo only, no measurements. Rollers are not in the model.",
   "Prova dei volontari NurTime, Gergei, autunno 2023 (L'Unione Sarda, 13 nov 2023, p. 21, \"Funi e tronchi per un menhir\"); solo foto, nessuna misura. I rulli non sono nel modello.")
 s("SRCLINE_h_oxen", "Oxen pulling a sledge.", "Buoi che tirano una slitta.")
-s("SRC_h_oxen", "Literature-family scenario S3e_oxen (Boswinkel 2021: 52, 110-112), rated 2: cattle traction probably uncommon before the Late Bronze Age. Not in MR_P10; NurTime has not documented it.",
-  "Scenario di letteratura S3e_oxen (Boswinkel 2021: 52, 110-112), voto 2: la trazione bovina era probabilmente rara prima del Bronzo Recente. Non in MR_P10; NurTime non l'ha documentata.")
+s("SRC_h_oxen", "Literature-family scenario S3e_oxen (Boswinkel 2021: 52, 110-112), rated 2: cattle traction probably uncommon before the Late Bronze Age. Not in MR_P10; NurTime has not documented it.\n\n[b]Game rule:[/b] the fodder (1.6 kg per team per day) and the number of teams (6, or 12 in level 2) are game rules, not model values. Version 0.2 lowered the fodder from 2 kg so that a far quarry with oxen can be won with neighbours' help. Pull, speed, teams per block and drovers are unchanged model values.",
+  "Scenario di letteratura S3e_oxen (Boswinkel 2021: 52, 110-112), voto 2: la trazione bovina era probabilmente rara prima del Bronzo Recente. Non in MR_P10; NurTime non l'ha documentata.\n\n[b]Regola di gioco:[/b] il foraggio (1,6 kg per coppia al giorno) e il numero di coppie (6, o 12 nel livello 2) sono regole di gioco, non valori del modello. La versione 0.2 ha ridotto il foraggio da 2 kg perché una cava lontana con i buoi si possa vincere con l'aiuto dei vicini. Trazione, velocità, coppie per blocco e conducenti sono valori del modello, invariati.")
 s("SRCLINE_l_lever", "Block levered up the face, course by course.", "Blocco sollevato con le leve lungo la parete, filare per filare.")
 s("SRC_l_lever", "Spec A6.6 lever rule for corridor nuraghi (Boswinkel 2021: 124); levering with wooden poles shown by NurTime at Is Perdas, Gergei, 2023 (videos on perdasnovas.it; no measurements).",
   "Spec A6.6, regola delle leve per i nuraghi a corridoio (Boswinkel 2021: 124); leve di legno mostrate da NurTime a Is Perdas, Gergei, 2023 (video su perdasnovas.it; nessuna misura).")
@@ -171,10 +173,10 @@ s("VILLAGE_hill", "Village on the hill", "Villaggio sulla collina")
 s("VILLAGE_river", "Village by the river", "Villaggio sul fiume")
 s("VILLAGE_plain", "Village on the plain", "Villaggio della piana")
 s("VILLAGE_line_dummy", "", "")
-s("VILLAGE_LINE", "%.0f km away · %d helpers · trust in you %.2f · busy for %d days · chance of yes %d%%",
-  "a %.0f km · %d aiutanti · fiducia in te %.2f · occupato per %d giorni · probabilità di sì %d%%")
-s("ASK_EXPLAIN", "A village says yes more often if it trusts you, is not busy with its own tower and lives close. Helpers stay 10 days and bring their own food.",
-  "Un villaggio dice sì più spesso se si fida di te, non è occupato con la sua torre e abita vicino. Gli aiutanti restano 10 giorni e portano il loro cibo.")
+s("VILLAGE_LINE", "%.0f km away · %d helpers · this village's trust in you %.2f · busy for %d days · chance of yes %d%%",
+  "a %.0f km · %d aiutanti · fiducia di questo villaggio in te %.2f · occupato per %d giorni · probabilità di sì %d%%")
+s("ASK_EXPLAIN", "A village says yes more often if it trusts you, is not busy with its own tower and lives close. Each village keeps its own trust in you. Helpers stay 10 days and bring their own food.",
+  "Un villaggio dice sì più spesso se si fida di te, non è occupato con la sua torre e abita vicino. Ogni villaggio ha la sua fiducia in te. Gli aiutanti restano 10 giorni e portano il loro cibo.")
 s("ASK", "Ask", "Chiedi")
 s("ASK_WAIT", "Ask again in %d days", "Richiedi tra %d giorni")
 s("ASK_YES_T", "They said yes!", "Hanno detto sì!")
@@ -183,10 +185,10 @@ s("ASK_NO_T", "They said no", "Hanno detto no")
 s("ASK_NO", "%s cannot help now. Maybe they are busy, far away, or do not trust you enough yet.", "%s ora non può aiutarti. Forse è occupato, lontano, o non si fida ancora abbastanza.")
 s("REQ_T", "A neighbour asks for help", "Un vicino chiede aiuto")
 s("REQ_BODY", "%s asks you for %d of your builders for %d days.", "%s ti chiede %d dei tuoi costruttori per %d giorni.")
-s("REQ_NOTE_OWE", "They helped you before. If you refuse, their trust in you drops (−0.2). If you help, it rises (+0.1).",
-  "Ti hanno già aiutato. Se rifiuti, la loro fiducia in te cala (−0,2). Se aiuti, sale (+0,1).")
-s("REQ_NOTE_FREE", "If you help, their trust in you rises (+0.1) and they say yes more often later.",
-  "Se aiuti, la loro fiducia in te sale (+0,1) e in seguito diranno sì più spesso.")
+s("REQ_NOTE_OWE", "They helped you before. If you refuse, their trust in you drops (−0.2); the other villages' trust does not change. If you help, it rises (+0.1).",
+  "Ti hanno già aiutato. Se rifiuti, la loro fiducia in te cala (−0,2); la fiducia degli altri villaggi non cambia. Se aiuti, sale (+0,1).")
+s("REQ_NOTE_FREE", "If you help, their trust in you rises (+0.1) and they say yes more often later. They have not helped you yet, so refusing changes nothing, with them or with anyone else.",
+  "Se aiuti, la loro fiducia in te sale (+0,1) e in seguito diranno sì più spesso. Non ti hanno ancora aiutato, quindi rifiutare non cambia nulla, né con loro né con gli altri.")
 s("REQ_YES", "Send them builders", "Manda i costruttori")
 s("REQ_NO", "Refuse", "Rifiuta")
 s("SEASON_T", "Season %d is over", "La stagione %d è finita")
