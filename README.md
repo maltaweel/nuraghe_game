@@ -10,6 +10,8 @@ Prototype.
 
 **Play:** open the game's web page on a phone (or computer) and, if you like, "Add to Home Screen" to install it. No data is collected and it works offline once loaded.
 
+**Village game (prototype v0.1):** [`docs/village/`](docs/village/), live at https://maltaweel.github.io/nuraghe_game/village/
+
 ## Layout
 ```
 project.godot, main.tscn, export_presets.cfg   Godot 4 project (GL Compatibility renderer, portrait)
